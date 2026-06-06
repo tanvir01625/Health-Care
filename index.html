@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareSync | Modern Patient & Telehealth Portal</title>
+    <meta name="description" content="Manage your medical health records, track live vitals, book doctor appointments, and consult via secure telehealth video and chat on CareSync.">
+    
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- ==========================================================================
+       SIDEBAR NAVIGATION
+       ========================================================================== -->
+    <nav id="sidebar" aria-label="Main Navigation">
+        <div class="sidebar-header">
+            <div class="logo-icon" aria-hidden="true">
+                <i data-lucide="activity"></i>
+            </div>
+            <span class="logo-text">CareSync</span>
+        </div>
+        
+        <ul class="sidebar-menu">
+            <li class="menu-item active" id="menu-dash">
+                <a href="#" id="link-dash" role="button">
+                    <i data-lucide="layout-dashboard" aria-hidden="true"></i>
+                    <span class="menu-text">Dashboard</span>
+                </a>
+            </li>
+            <li class="menu-item" id="menu-booking">
+                <a href="#" id="link-booking" role="button">
+                    <i data-lucide="calendar-days" aria-hidden="true"></i>
+                    <span class="menu-text">Book Doctor</span>
+                </a>
+            </li>
+            <li class="menu-item" id="menu-consult">
+                <a href="#" id="link-consult" role="button">
+                    <i data-lucide="video" aria-hidden="true"></i>
+                    <span class="menu-text">Telehealth</span>
+                </a>
+            </li>
+            <li class="menu-item" id="menu-vault">
+                <a href="#" id="link-vault" role="button">
+                    <i data-lucide="folder-heart" aria-hidden="true"></i>
+                    <span class="menu-text">Health Vault</span>
+                </a>
+            </li>
+        </ul>
+        
+        <div class="sidebar-profile">
+            <div class="profile-avatar" id="avatar-user" aria-label="User profile picture placeholder">TP</div>
+            <div class="profile-info">
+                <span class="profile-name">Tanvir Patwary</span>
+                <span class="profile-role">Patient Account</span>
+            </div>
+            <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle light and dark mode">
+                <i data-lucide="sun" id="theme-icon-sun"></i>
+                <i data-lucide="moon" id="theme-icon-moon" style="display: none;"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ==========================================================================
+       MAIN VIEWPORT CONTAINER
+       ========================================================================== -->
+    <main id="main-content">
+        
+        <!-- Header Panel -->
+        <header class="page-header">
+            <div class="page-title">
+                <h1 id="page-h1-title">Patient Dashboard</h1>
+                <p id="page-subtitle">Welcome back, Tanvir. Here is a summary of your vitals and care schedule.</p>
+            </div>
+            <div class="header-actions">
+                <div class="date-badge" id="current-date-badge">
+                    <i data-lucide="calendar"></i>
+                    <span id="date-string">Friday, June 5, 2026</span>
+                </div>
+                <button class="btn-primary" id="btn-log-vital">
+                    <i data-lucide="plus-circle"></i> Log Vital
+                </button>
+            </div>
+        </header>
+
+        <!-- ==========================================================================
+           VIEW 1: PATIENT DASHBOARD
+           ========================================================================== -->
+        <section id="view-dashboard" class="view-section">
+            <!-- Vitals Row -->
+            <div class="vitals-grid">
+                <!-- Heart Rate -->
+                <div class="glass-card vital-card heart" id="vital-heart-card">
+                    <div class="vital-header">
+                        <div class="vital-icon-box">
+                            <i data-lucide="heart"></i>
+                        </div>
+                        <span class="vital-status">Normal</span>
+                    </div>
+                    <div class="vital-body">
+                        <div class="vital-val" id="vital-heart-val">72 <span style="font-size: 1rem; font-weight: 500;">bpm</span></div>
+                        <span class="vital-label">Heart Rate</span>
+                    </div>
+                    <div class="vital-footer">
+                        <span class="vital-trend up"><i data-lucide="trending-up"></i> +2%</span>
+                        <div class="live-pulse" title="Live telemetry active"></div>
+                    </div>
+                </div>
+
+                <!-- Blood Pressure -->
+                <div class="glass-card vital-card pressure" id="vital-pressure-card">
+                    <div class="vital-header">
+                        <div class="vital-icon-box">
+                            <i data-lucide="activity"></i>
+                        </div>
+                        <span class="vital-status">Normal</span>
+                    </div>
+                    <div class="vital-body">
+                        <div class="vital-val" id="vital-pressure-val">120/80 <span style="font-size: 1.0rem; font-weight: 500;">mmHg</span></div>
+                        <span class="vital-label">Blood Pressure</span>
+                    </div>
+                    <div class="vital-footer">
+                        <span class="vital-trend down"><i data-lucide="trending-down"></i> Stable</span>
+                        <span style="font-size: 0.75rem;">Systolic/Diastolic</span>
+                    </div>
+                </div>
+
+                <!-- Sleep Quality -->
+                <div class="glass-card vital-card sleep" id="vital-sleep-card">
+                    <div class="vital-header">
+                        <div class="vital-icon-box">
+                            <i data-lucide="moon"></i>
+                        </div>
+                        <span class="vital-status">Optimal</span>
+                    </div>
+                    <div class="vital-body">
+                        <div class="vital-val" id="vital-sleep-val">7.8 <span style="font-size: 1rem; font-weight: 500;">hrs</span></div>
+                        <span class="vital-label">Sleep Last Night</span>
+                    </div>
+                    <div class="vital-footer">
+                        <span class="vital-trend up"><i data-lucide="trending-up"></i> +12%</span>
+                        <span style="font-size: 0.75rem;">Deep Sleep: 2.1h</span>
+                    </div>
+                </div>
+
+                <!-- SpO2 (Oxygen) -->
+                <div class="glass-card vital-card oxygen" id="vital-oxygen-card">
+                    <div class="vital-header">
+                        <div class="vital-icon-box">
+                            <i data-lucide="wind"></i>
+                        </div>
+                        <span class="vital-status">Normal</span>
+                    </div>
+                    <div class="vital-body">
+                        <div class="vital-val" id="vital-oxygen-val">98 <span style="font-size: 1rem; font-weight: 500;">%</span></div>
+                        <span class="vital-label">Blood Oxygen</span>
+                    </div>
+                    <div class="vital-footer">
+                        <span class="vital-trend down"><i data-lucide="trending-down"></i> Stable</span>
+                        <div class="live-pulse" title="Live telemetry active"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lower Grid Layout -->
+            <div class="dashboard-grid">
+                <!-- Left: Wellness Score & Activity -->
+                <div class="dashboard-left">
+                    
+                    <!-- Wellness Score progress circle -->
+                    <div class="glass-card wellness-score-card" id="wellness-score-card">
+                        <div class="wellness-title">Wellness Score</div>
+                        <div class="progress-ring-container">
+                            <svg class="progress-ring" width="160" height="160">
+                                <defs>
+                                    <linearGradient id="cyan-indigo-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="var(--accent-cyan)" />
+                                        <stop offset="100%" stop-color="var(--accent-indigo)" />
+                                    </linearGradient>
+                                </defs>
+                                <circle class="progress-ring-circle progress-ring-bg" stroke-width="12" fill="transparent" r="68" cx="80" cy="80" />
+                                <circle class="progress-ring-circle progress-ring-fill" id="wellness-ring" stroke-width="12" fill="transparent" r="68" cx="80" cy="80" />
+                            </svg>
+                            <div class="progress-text">
+                                <span class="progress-number" id="wellness-score-num">84</span>
+                                <span class="progress-label">Score</span>
+                            </div>
+                        </div>
+                        <div class="wellness-feedback" id="wellness-feedback-text">
+                            "Excellent health metrics today! Vitals are stable, sleep targets met, and activity logging is consistent."
+                        </div>
+                    </div>
+
+                    <!-- Daily Activity list -->
+                    <div class="glass-card activity-card" id="activity-tracking-card">
+                        <h3>Daily Activity</h3>
+                        <div class="activity-list">
+                            
+                            <!-- Steps progress -->
+                            <div class="activity-item steps" id="activity-steps-item">
+                                <div class="activity-icon-box" aria-hidden="true">
+                                    <i data-lucide="footprints"></i>
+                                </div>
+                                <div class="activity-details">
+                                    <div class="activity-header-info">
+                                        <span class="activity-name">Steps Walked</span>
+                                        <span class="activity-value" id="activity-steps-val">6,240 / 8,000 steps</span>
+                                    </div>
+                                    <div class="activity-progress-bar">
+                                        <div class="activity-progress-fill" id="activity-steps-progress" style="width: 78%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Calories Burned -->
+                            <div class="activity-item calories" id="activity-calories-item">
+                                <div class="activity-icon-box" aria-hidden="true">
+                                    <i data-lucide="flame"></i>
+                                </div>
+                                <div class="activity-details">
+                                    <div class="activity-header-info">
+                                        <span class="activity-name">Active Calories</span>
+                                        <span class="activity-value" id="activity-calories-val">340 / 500 kcal</span>
+                                    </div>
+                                    <div class="activity-progress-bar">
+                                        <div class="activity-progress-fill" id="activity-calories-progress" style="width: 68%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Water Hydration -->
+                            <div class="activity-item water" id="activity-water-item">
+                                <div class="activity-icon-box" aria-hidden="true">
+                                    <i data-lucide="glass-water"></i>
+                                </div>
+                                <div class="activity-details">
+                                    <div class="activity-header-info">
+                                        <span class="activity-name">Hydration</span>
+                                        <span class="activity-value" id="activity-water-val">1.2 / 2.0 L</span>
+                                    </div>
+                                    <div class="activity-progress-bar">
+                                        <div class="activity-progress-fill" id="activity-water-progress" style="width: 60%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Appointments list & Banner -->
+                <div class="dashboard-right">
+                    <div class="glass-card" id="upcoming-appointments-card">
+                        <div class="section-card-header">
+                            <h3>Upcoming Appointments</h3>
+                            <a href="#" class="view-all-link" id="view-all-appointments">View Directory</a>
+                        </div>
+                        <div class="appointments-list" id="dashboard-appointments-list">
+                            <!-- Dynamic appointment items will be appended here. Default pre-loaded: -->
+                            <div class="appointment-card" id="appointment-sarah">
+                                <div class="appointment-doctor-info">
+                                    <img src="assets/doctor_female.png" alt="Dr. Sarah Jenkins avatar" class="doctor-avatar-circle">
+                                    <div class="appointment-meta">
+                                        <span class="appointment-doctor-name">Dr. Sarah Jenkins</span>
+                                        <span class="appointment-doctor-spec">Cardiology Specialist</span>
+                                        <span class="appointment-time-badge">
+                                            <i data-lucide="clock"></i> Today, 3:30 PM (Telehealth)
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="appointment-actions">
+                                    <button class="btn-primary" id="btn-join-call-sarah">Join Call</button>
+                                    <button class="btn-icon" id="btn-cancel-sarah" title="Cancel Appointment">
+                                        <i data-lucide="x"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Telehealth Consult promo card -->
+                    <div class="glass-card consultation-cta-card" id="consultation-promo-card">
+                        <div class="cta-banner-content">
+                            <h3>Need Immediate Help?</h3>
+                            <p>Consult with on-duty physicians instantly via virtual secure chat or video consultation.</p>
+                            <button class="btn-primary" id="btn-start-immediate-consult">
+                                <i data-lucide="video"></i> Start Consult
+                            </button>
+                        </div>
+                        <div class="cta-banner-graphic" aria-hidden="true"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           VIEW 2: DOCTOR BOOKING DIRECTORY
+           ========================================================================== -->
+        <section id="view-booking" class="view-section" style="display: none;">
+            
+            <div class="directory-controls">
+                <div class="search-box">
+                    <i data-lucide="search"></i>
+                    <input type="text" id="doctor-search-input" class="search-input" placeholder="Search doctor by name, specialty, or hospital...">
+                </div>
+                <div class="filter-tags" role="group" aria-label="Filter Doctors by Specialty">
+                    <button class="filter-tag active" data-specialty="all" id="tag-all">All Fields</button>
+                    <button class="filter-tag" data-specialty="cardiology" id="tag-cardiology">Cardiology</button>
+                    <button class="filter-tag" data-specialty="neurology" id="tag-neurology">Neurology</button>
+                    <button class="filter-tag" data-specialty="pediatrics" id="tag-pediatrics">Pediatrics</button>
+                    <button class="filter-tag" data-specialty="general" id="tag-general">General Practice</button>
+                </div>
+            </div>
+
+            <!-- Doctor Card List container -->
+            <div class="doctors-grid" id="doctors-container">
+                <!-- Populated dynamically via JS. E.g.
+                - Dr. Sarah Jenkins (Cardiology) - Female
+                - Dr. Robert Chen (Neurology) - Male
+                - Dr. Emily Stone (Pediatrics) - Female
+                - Dr. Marcus Vance (General) - Male
+                -->
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           VIEW 3: TELEHEALTH CONSULTATION CONSOLE
+           ========================================================================== -->
+        <section id="view-consult" class="view-section" style="display: none;">
+            <div class="consult-grid">
+                
+                <!-- Chat Panel -->
+                <div class="glass-card chat-pane" id="telehealth-chat-pane">
+                    <div class="chat-header-bar">
+                        <div class="chat-active-doctor">
+                            <div class="doctor-status-indicator" id="chat-doctor-status-dot" aria-label="Doctor is online"></div>
+                            <img src="assets/doctor_female.png" alt="Doctor avatar" class="chat-doctor-avatar" id="chat-active-doctor-avatar">
+                            <div class="chat-doctor-details">
+                                <span class="chat-doctor-name" id="chat-active-doctor-name">Dr. Sarah Jenkins</span>
+                                <span class="chat-doctor-status">Consultation Channel Active</span>
+                            </div>
+                        </div>
+                        <div class="chat-header-actions">
+                            <button class="btn-icon" id="btn-toggle-video" title="Switch to Video Consult">
+                                <i data-lucide="video"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Messages list area -->
+                    <div class="chat-messages" id="chat-messages-container">
+                        <div class="message-bubble doctor">
+                            Hello Tanvir, I've reviewed your logged vitals for today. Your resting heart rate of 72 bpm is excellent. How are you feeling after the new medication?
+                            <div class="message-time">10:15 AM</div>
+                        </div>
+                    </div>
+
+                    <!-- Input message row -->
+                    <div class="chat-input-bar">
+                        <input type="text" id="chat-msg-input" class="chat-input" placeholder="Type a message to your doctor...">
+                        <button class="btn-primary" id="btn-send-chat" aria-label="Send message">
+                            <i data-lucide="send"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Video Frame -->
+                <div class="glass-card consultation-frame" id="telehealth-video-pane">
+                    
+                    <!-- WebRTC simulation box -->
+                    <div class="video-container" id="video-stream-container">
+                        
+                        <!-- Connecting spinner -->
+                        <div class="video-connecting" id="video-connecting-view" style="display: none;">
+                            <div class="spinner"></div>
+                            <span>Connecting secure medical server...</span>
+                        </div>
+
+                        <!-- Main Screen: Doctor camera feed -->
+                        <div class="doctor-video-stream" id="doctor-video-feed">
+                            <img src="assets/doctor_female.png" alt="Doctor webcam feed simulator" id="doctor-video-placeholder">
+                        </div>
+
+                        <!-- PIP Box: Patient camera feed -->
+                        <div class="patient-video-preview" id="patient-video-feed">
+                            <i data-lucide="user"></i>
+                        </div>
+
+                        <!-- Top overlay details -->
+                        <div class="video-overlay-details">
+                            <span class="consult-live-tag">Live</span>
+                            <span class="consult-duration-badge" id="call-timer-badge">00:00</span>
+                        </div>
+
+                        <!-- Control buttons overlay -->
+                        <div class="video-controls-bar">
+                            <button class="control-btn" id="btn-video-mute-mic" title="Mute Mic">
+                                <i data-lucide="mic" id="icon-mic-on"></i>
+                                <i data-lucide="mic-off" id="icon-mic-off" style="display: none;"></i>
+                            </button>
+                            <button class="control-btn" id="btn-video-toggle-cam" title="Toggle Camera">
+                                <i data-lucide="video" id="icon-cam-on"></i>
+                                <i data-lucide="video-off" id="icon-cam-off" style="display: none;"></i>
+                            </button>
+                            <button class="control-btn hangup" id="btn-video-hangup" title="End Call">
+                                <i data-lucide="phone-off"></i>
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+           VIEW 4: HEALTH RECORD VAULT
+           ========================================================================== -->
+        <section id="view-vault" class="view-section" style="display: none;">
+            <div class="vault-layout">
+                
+                <!-- Left: Upload Zone -->
+                <div class="glass-card upload-card" id="vault-uploader-card">
+                    <div>
+                        <h2 style="font-family: Outfit; font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">Upload Document</h2>
+                        <p style="color: var(--text-secondary); font-size: 0.85rem; margin-bottom: 1.5rem;">Add prescriptions, test results, or diagnostic scans securely.</p>
+                    </div>
+
+                    <!-- File Dropzone simulation -->
+                    <div class="dropzone-container" id="file-dropzone" tabindex="0" aria-label="Upload files by dragging and dropping or clicking here">
+                        <div class="dropzone-icon">
+                            <i data-lucide="upload-cloud"></i>
+                        </div>
+                        <div class="dropzone-title">Drag & Drop Files Here</div>
+                        <div class="dropzone-desc">Supports PDF, PNG, JPG up to 15MB</div>
+                        <input type="file" id="hidden-file-input" style="display: none;" accept=".pdf,.png,.jpg,.jpeg">
+                    </div>
+
+                    <div style="margin-top: 1.5rem;">
+                        <button class="btn-primary" style="width: 100%; justify-content: center;" id="btn-trigger-upload">
+                            <i data-lucide="plus"></i> Choose File
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: Document Vault List -->
+                <div class="glass-card vault-files-card" id="vault-list-card">
+                    <h3>Document Vault</h3>
+                    
+                    <div class="table-responsive">
+                        <table class="files-table" id="vault-table">
+                            <thead>
+                                <tr>
+                                    <th>File Name</th>
+                                    <th>Category</th>
+                                    <th>Date Added</th>
+                                    <th>Size</th>
+                                    <th style="text-align: right;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="vault-files-tbody">
+                                <!-- Default files:
+                                - blood_test_result_june.pdf (Lab Results)
+                                - cardiac_checkup_summary.pdf (Cardiology Rx)
+                                - general_prescription.png (Prescription)
+                                -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================================================
+       BOOKING MODAL DIALOG
+       ========================================================================== -->
+    <div class="modal-overlay" id="booking-modal-overlay" aria-hidden="true" role="dialog">
+        <div class="glass-card booking-modal" id="booking-modal-card">
+            
+            <div class="modal-header">
+                <h2>Schedule Consultation</h2>
+                <button class="modal-close-btn" id="btn-close-booking-modal" aria-label="Close modal">
+                    <i data-lucide="x"></i>
+                </button>
+            </div>
+
+            <!-- Doctor summary box -->
+            <div class="booking-doctor-brief">
+                <img src="assets/doctor_female.png" alt="Doctor thumbnail" class="booking-doctor-avatar" id="modal-doctor-avatar">
+                <div>
+                    <div class="booking-doctor-name" id="modal-doctor-name">Dr. Sarah Jenkins</div>
+                    <div class="booking-doctor-spec" id="modal-doctor-spec">Cardiology Specialist</div>
+                </div>
+            </div>
+
+            <!-- Date Picker (Custom calendar simulation) -->
+            <div class="calendar-container">
+                <div class="calendar-month-nav">
+                    <button class="btn-icon" style="width: 32px; height: 32px;" id="btn-cal-prev" aria-label="Previous Month">
+                        <i data-lucide="chevron-left"></i>
+                    </button>
+                    <span class="month-label" id="calendar-month-label">June 2026</span>
+                    <button class="btn-icon" style="width: 32px; height: 32px;" id="btn-cal-next" aria-label="Next Month">
+                        <i data-lucide="chevron-right"></i>
+                    </button>
+                </div>
+                
+                <div class="calendar-grid" id="calendar-grid-days">
+                    <!-- Dynamic calendar grid -->
+                </div>
+            </div>
+
+            <!-- Slots Picker -->
+            <div class="slots-container">
+                <div class="slots-title">Available Timing Slots</div>
+                <div class="slots-grid" id="slots-grid-container">
+                    <div class="slot-item" data-time="09:00 AM">09:00 AM</div>
+                    <div class="slot-item" data-time="11:30 AM">11:30 AM</div>
+                    <div class="slot-item" data-time="02:00 PM">02:00 PM</div>
+                    <div class="slot-item" data-time="03:30 PM">03:30 PM</div>
+                    <div class="slot-item" data-time="04:45 PM">04:45 PM</div>
+                    <div class="slot-item" data-time="06:00 PM">06:00 PM</div>
+                </div>
+            </div>
+
+            <div class="booking-modal-actions">
+                <button class="btn-secondary" id="btn-cancel-booking">Cancel</button>
+                <button class="btn-primary" id="btn-confirm-booking">Confirm Booking</button>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+       TOAST SYSTEM CONTAINER
+       ========================================================================== -->
+    <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+    <!-- Main Logic script -->
+    <script src="app.js"></script>
+
+</body>
+</html>
